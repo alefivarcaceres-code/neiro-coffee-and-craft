@@ -1,23 +1,213 @@
 import { createFileRoute } from "@tanstack/react-router";
+import pour from "@/assets/pour.jpg.asset.json";
+import cupping from "@/assets/cupping.jpg.asset.json";
+import v60 from "@/assets/v60.jpg.asset.json";
+import beans from "@/assets/beans.jpg.asset.json";
+import roaster from "@/assets/roaster.jpg.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Neiro Coffee Roasters — Café de especialidad en Tarija" },
+      {
+        name: "description",
+        content: "Café de especialidad tostado con cuidado. Productos, recetas y nuestra historia en Tarija, Bolivia.",
+      },
+      { property: "og:title", content: "Neiro Coffee Roasters" },
+      { property: "og:description", content: "Café de especialidad tostado en Tarija, Bolivia." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const products = [
+  { name: "Caranavi Natural", origin: "Caranavi, La Paz", notes: "Frutos rojos · panela · cacao", weight: "250 g", price: "Bs 85" },
+  { name: "Samaipata Lavado", origin: "Samaipata, Santa Cruz", notes: "Cítricos · miel · almendra", weight: "250 g", price: "Bs 80" },
+  { name: "Blend de la Casa", origin: "Bolivia", notes: "Chocolate · caramelo · nuez", weight: "500 g", price: "Bs 120" },
+];
+
+const recipes = [
+  {
+    name: "V60",
+    img: v60.url,
+    specs: ["15 g café", "250 ml agua a 93 °C", "Molienda media-fina", "2:30 min"],
+    steps: "Enjuaga el filtro, pre-infusiona con 40 ml por 30 s y vierte en espiral en tres tandas hasta completar.",
+  },
+  {
+    name: "Prensa francesa",
+    img: beans.url,
+    specs: ["30 g café", "500 ml agua a 94 °C", "Molienda gruesa", "4:00 min"],
+    steps: "Vierte toda el agua, revuelve suave, tapa sin presionar y baja el émbolo lentamente a los 4 minutos.",
+  },
+  {
+    name: "Cata en casa",
+    img: cupping.url,
+    specs: ["12 g café", "200 ml agua a 93 °C", "Molienda media", "4:00 min"],
+    steps: "Rompe la costra a los 4 minutos, retira la espuma y prueba con cuchara mientras se enfría.",
+  },
+];
+
+function Logo({ className = "" }: { className?: string }) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className={`flex flex-col items-center leading-none ${className}`}>
+      <span className="text-2xl font-light tracking-[0.35em]">NEIRO</span>
+      <span className="mt-1 text-[0.5rem] tracking-[0.5em] text-primary">COFFEE ROASTERS</span>
     </div>
+  );
+}
+
+function Index() {
+  const nav = [
+    ["Productos", "#productos"],
+    ["Quién soy", "#quien-soy"],
+    ["Recetas", "#recetas"],
+    ["Ubicación", "#ubicacion"],
+  ];
+  return (
+    <main className="bg-background font-sans text-foreground">
+      {/* Header */}
+      <header className="absolute inset-x-0 top-0 z-20 text-espresso-foreground">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+          <Logo />
+          <nav className="hidden gap-8 md:flex">
+            {nav.map(([l, h]) => (
+              <a key={h} href={h} className="eyebrow opacity-80 transition-opacity hover:opacity-100">
+                {l}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-espresso text-espresso-foreground">
+        <img src={pour.url} alt="Barista preparando café de filtro" className="absolute inset-0 h-full w-full object-cover opacity-55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20">
+          <p className="eyebrow text-accent">Café de especialidad · Tarija</p>
+          <h1 className="mt-5 max-w-3xl text-5xl font-extralight leading-[1.05] md:text-7xl">
+            Cada taza, <span className="font-semibold text-accent">tostada</span> con intención.
+          </h1>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a href="#productos" className="eyebrow bg-accent px-7 py-4 text-accent-foreground transition-colors hover:bg-espresso-foreground">
+              Ver productos
+            </a>
+            <a href="#recetas" className="eyebrow border border-espresso-foreground/40 px-7 py-4 transition-colors hover:border-accent hover:text-accent">
+              Recetas
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Productos */}
+      <section id="productos" className="mx-auto max-w-6xl px-6 py-28">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow text-primary">01 — Productos</p>
+            <h2 className="mt-4 text-4xl font-light md:text-5xl">Café a la venta</h2>
+          </div>
+          <p className="max-w-sm text-muted-foreground">
+            Lotes seleccionados y tostados en pequeñas cantidades para que lleguen frescos a tu taza.
+          </p>
+        </div>
+        <div className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+          {products.map((p, i) => (
+            <article key={p.name} className="group flex flex-col bg-card p-8 transition-colors hover:bg-espresso hover:text-espresso-foreground">
+              <span className="eyebrow text-primary group-hover:text-accent">0{i + 1}</span>
+              <h3 className="mt-8 text-2xl font-medium">{p.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground group-hover:text-espresso-foreground/70">{p.origin}</p>
+              <p className="mt-6 text-sm">{p.notes}</p>
+              <div className="mt-10 flex items-end justify-between border-t border-border pt-5 group-hover:border-espresso-foreground/20">
+                <span className="eyebrow">{p.weight}</span>
+                <span className="text-2xl font-light">{p.price}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Quién soy */}
+      <section id="quien-soy" className="bg-secondary text-secondary-foreground">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-28 md:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4">
+            <img src={v60.url} alt="Preparando café en V60" className="aspect-[3/4] w-full object-cover" />
+            <img src={roaster.url} alt="Tostador de muestras" className="mt-12 aspect-[3/4] w-full object-cover" />
+          </div>
+          <div>
+            <p className="eyebrow text-accent">02 — Quién soy</p>
+            <h2 className="mt-4 text-4xl font-light md:text-5xl">Del grano a la taza</h2>
+            <p className="mt-8 leading-relaxed opacity-85">
+              Soy barista y tostador. Me formé en catación y tueste de café de especialidad, aprendiendo a leer cada
+              origen: su acidez, su dulzor y su cuerpo. Neiro nace de esa curiosidad — traer el mejor café boliviano,
+              tostarlo con precisión y compartirlo.
+            </p>
+            <ul className="mt-10 space-y-4 border-t border-secondary-foreground/20 pt-8">
+              {["Catación y análisis sensorial", "Tueste de café de especialidad", "Métodos de filtrado y barismo"].map((t) => (
+                <li key={t} className="flex items-center gap-4">
+                  <span className="h-px w-8 bg-accent" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Recetas */}
+      <section id="recetas" className="mx-auto max-w-6xl px-6 py-28">
+        <p className="eyebrow text-primary">03 — Recetas</p>
+        <h2 className="mt-4 text-4xl font-light md:text-5xl">Prepáralo en casa</h2>
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {recipes.map((r) => (
+            <article key={r.name}>
+              <div className="overflow-hidden">
+                <img src={r.img} alt={r.name} className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105" />
+              </div>
+              <h3 className="mt-6 text-2xl font-medium">{r.name}</h3>
+              <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-muted-foreground">
+                {r.specs.map((s) => (
+                  <li key={s} className="border-l-2 border-accent pl-3">{s}</li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-relaxed">{r.steps}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Ubicación */}
+      <section id="ubicacion" className="bg-espresso text-espresso-foreground">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-28 md:grid-cols-[1fr_1.4fr]">
+          <div>
+            <p className="eyebrow text-accent">04 — Ubicación</p>
+            <h2 className="mt-4 text-4xl font-light md:text-5xl">Visítanos</h2>
+            <p className="mt-8 text-lg font-light">Calle Timoteo Raña</p>
+            <p className="opacity-70">Tarija, Bolivia</p>
+            <a
+              href="https://maps.apple.com/place?address=Calle%20Timoteo%20Ra%C3%B1a,%20Bolivia&coordinate=-21.517763,-64.738331&name=Calle%20Timoteo%20Ra%C3%B1a&map=h"
+              target="_blank"
+              rel="noreferrer"
+              className="eyebrow mt-10 inline-block bg-accent px-7 py-4 text-accent-foreground transition-colors hover:bg-espresso-foreground"
+            >
+              Cómo llegar
+            </a>
+          </div>
+          <iframe
+            title="Mapa de Neiro Coffee Roasters"
+            className="h-96 w-full grayscale-[60%] sepia-[30%]"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-64.7433%2C-21.5207%2C-64.7333%2C-21.5147&layer=mapnik&marker=-21.517763%2C-64.738331"
+          />
+        </div>
+        <footer className="border-t border-espresso-foreground/10">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 md:flex-row">
+            <Logo />
+            <p className="text-xs opacity-60">© {new Date().getFullYear()} Neiro Coffee Roasters</p>
+          </div>
+        </footer>
+      </section>
+    </main>
   );
 }
