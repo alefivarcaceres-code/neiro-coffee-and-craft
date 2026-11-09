@@ -218,7 +218,7 @@ function Index() {
           </div>
           <iframe
             title="Mapa de Neiro Coffee Roasters"
-            className="h-96 w-full grayscale-[60%] sepia-[30%]"
+            className="h-96 w-full rounded-sm border border-espresso-foreground/15 sepia-[15%]"
             loading="lazy"
             src="https://www.openstreetmap.org/export/embed.html?bbox=-64.7433%2C-21.5207%2C-64.7333%2C-21.5147&layer=mapnik&marker=-21.517763%2C-64.738331"
           />
