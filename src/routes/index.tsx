@@ -98,7 +98,9 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-6 pb-20">
           <p className="eyebrow text-accent">Café de especialidad · Tarija</p>
-          <h1 className="mt-5 max-w-3xl text-5xl font-extralight leading-[1.05] md:text-7xl">
+          <p className="mt-8 text-6xl font-extralight tracking-[0.3em] md:text-8xl">NEIRO</p>
+          <p className="mt-2 text-xs tracking-[0.6em] text-accent md:text-sm">COFFEE ROASTERS</p>
+          <h1 className="mt-8 max-w-3xl text-4xl font-extralight leading-[1.05] md:text-6xl">
             Cada taza, <span className="font-semibold text-accent">tostada</span> con intención.
           </h1>
           <div className="mt-10 flex flex-wrap gap-4">
@@ -134,6 +136,15 @@ function Index() {
                 <span className="eyebrow">{p.weight}</span>
                 <span className="text-2xl font-light">{p.price}</span>
               </div>
+              <a
+                href={waLink(`Hola Neiro, me interesa este café: ${p.name} (${p.weight})`)}
+                target="_blank"
+                rel="noreferrer"
+                className="eyebrow mt-6 flex items-center justify-center gap-2 border border-primary px-5 py-3 text-primary transition-colors hover:bg-primary hover:text-primary-foreground group-hover:border-accent group-hover:text-accent group-hover:hover:bg-accent group-hover:hover:text-accent-foreground"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Me interesa este café
+              </a>
             </article>
           ))}
         </div>
