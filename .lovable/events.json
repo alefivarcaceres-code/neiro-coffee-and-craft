@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.primary_cta_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a main call to action: hero buttons, the full-story link or a map link.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cta"
+        ],
+        "properties": {
+          "cta": {
+            "type": "string",
+            "enum": [
+              "hero_catalog",
+              "hero_history",
+              "story_full_history",
+              "map_google",
+              "map_apple"
+            ]
+          }
+        }
+      }
+    },
+    "project.product_card_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a product photo in the catalog to start an order.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "presentation"
+        ],
+        "properties": {
+          "presentation": {
+            "type": "string",
+            "enum": [
+              "250g",
+              "500g",
+              "1kg"
+            ]
+          }
+        }
+      }
+    },
+    "project.social_profile_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked an Instagram or TikTok link from the site.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "network"
+        ],
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "instagram",
+              "tiktok"
+            ]
+          }
+        }
+      }
+    },
+    "project.whatsapp_order_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor opened WhatsApp to order, from a product card, a header/footer button, the floating button or the contact section.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "presentation"
+        ],
+        "properties": {
+          "presentation": {
+            "type": "string",
+            "enum": [
+              "250g",
+              "500g",
+              "1kg",
+              "drip_bag",
+              "header",
+              "footer",
+              "floating_button",
+              "contact_section",
+              "contact_number",
+              "historia_page"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

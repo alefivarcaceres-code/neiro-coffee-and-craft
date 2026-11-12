@@ -12,21 +12,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * Design system — NEIRO Coffee.
  *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
+ * Palette (brief de rediseño premium, ajustada al logo):
+ *   Espresso #231B16 · Crema #F2EDE3 · Verde oliva #6F7663 · Cobre #B67A52 · Arena #C6B69E
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
+ * Typography: Cormorant Garamond for display titles, Manrope for text and buttons.
+ * Both are loaded with <link> tags in src/routes/__root.tsx.
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ * The @theme inline block maps CSS custom properties to Tailwind utility classes
+ * (e.g. --color-copper -> bg-copper, text-copper).
  *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * All color values MUST use oklch.
  */
 
 @theme inline {
@@ -75,48 +72,61 @@
   --color-paper: var(--paper);
   --color-sage: var(--sage);
   --color-ink: var(--ink);
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-copper: var(--copper);
+  --color-copper-deep: var(--copper-deep);
+  --color-copper-light: var(--copper-light);
+  --color-oliva: var(--oliva);
+  --color-oliva-deep: var(--oliva-deep);
+  --color-arena: var(--arena);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.925 0.014 75);      /* #ebe4da */
-  --foreground: oklch(0.22 0.04 45);        /* #33190a */
-  --card: oklch(0.955 0.01 75);
-  --card-foreground: oklch(0.22 0.04 45);
-  --popover: oklch(0.955 0.01 75);
-  --popover-foreground: oklch(0.22 0.04 45);
-  --primary: oklch(0.47 0.09 60);           /* #855021 */
-  --primary-foreground: oklch(0.955 0.01 75);
-  --secondary: oklch(0.34 0.04 120);        /* #3e422c */
-  --secondary-foreground: oklch(0.925 0.014 75);
-  --muted: oklch(0.89 0.02 70);
-  --muted-foreground: oklch(0.45 0.02 60);  /* #66594e */
-  --accent: oklch(0.74 0.08 70);            /* #cfa070 */
-  --accent-foreground: oklch(0.22 0.04 45);
+  --radius: 0.125rem;
+  --background: oklch(0.9473 0.0144 84.58); /* crema #F2EDE3 */
+  --foreground: oklch(0.23 0.0158 53.73); /* espresso #231B16 */
+  --card: oklch(0.9768 0.0086 84.57); /* #FAF7F1 */
+  --card-foreground: oklch(0.23 0.0158 53.73);
+  --popover: oklch(0.9768 0.0086 84.57);
+  --popover-foreground: oklch(0.23 0.0158 53.73);
+  --primary: oklch(0.23 0.0158 53.73); /* espresso: botones sobre crema */
+  --primary-foreground: oklch(0.9473 0.0144 84.58);
+  --secondary: oklch(0.5542 0.0298 123.84); /* oliva #6F7663 */
+  --secondary-foreground: oklch(0.9473 0.0144 84.58);
+  --muted: oklch(0.888 0.019 82);
+  --muted-foreground: oklch(0.46 0.022 60);
+  --accent: oklch(0.6326 0.0931 53.93); /* cobre #B67A52 */
+  --accent-foreground: oklch(0.23 0.0158 53.73);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.22 0.04 45 / 15%);
-  --input: oklch(0.22 0.04 45 / 20%);
-  --ring: oklch(0.47 0.09 60);
-  --espresso: oklch(0.22 0.04 45);
-  --espresso-foreground: oklch(0.925 0.014 75);
-  --paper: oklch(0.99 0.003 80);
-  --sage: oklch(0.71 0.03 128);           /* fondo del logo KÁVIA (#a2ac93) */
-  --ink: oklch(0 0 0);                    /* fondo de logos El Criollito y Casa Parra */
-  --chart-1: oklch(0.47 0.09 60);
-  --chart-2: oklch(0.74 0.08 70);
-  --chart-3: oklch(0.34 0.04 120);
-  --chart-4: oklch(0.45 0.02 60);
-  --chart-5: oklch(0.22 0.04 45);
-  --sidebar: oklch(0.925 0.014 75);
-  --sidebar-foreground: oklch(0.22 0.04 45);
-  --sidebar-primary: oklch(0.47 0.09 60);
-  --sidebar-primary-foreground: oklch(0.955 0.01 75);
-  --sidebar-accent: oklch(0.89 0.02 70);
-  --sidebar-accent-foreground: oklch(0.22 0.04 45);
-  --sidebar-border: oklch(0.22 0.04 45 / 15%);
-  --sidebar-ring: oklch(0.47 0.09 60);
+  --border: oklch(0.23 0.0158 53.73 / 13%);
+  --input: oklch(0.23 0.0158 53.73 / 20%);
+  --ring: oklch(0.6326 0.0931 53.93);
+  --espresso: oklch(0.23 0.0158 53.73);
+  --espresso-foreground: oklch(0.9473 0.0144 84.58);
+  --paper: oklch(0.99 0.004 82);
+  --sage: oklch(0.71 0.03 128); /* fondo del logo KÁVIA */
+  --ink: oklch(0 0 0); /* fondo de logos El Criollito y Casa Parra */
+  --copper: oklch(0.6326 0.0931 53.93);
+  --copper-deep: oklch(0.52 0.09 52);
+  --copper-light: oklch(0.76 0.085 58); /* cobre claro: se lee sobre espresso */
+  --oliva: oklch(0.5542 0.0298 123.84);
+  --oliva-deep: oklch(0.422 0.0209 129.03);
+  --arena: oklch(0.7833 0.0377 78.05);
+  --chart-1: oklch(0.6326 0.0931 53.93);
+  --chart-2: oklch(0.5542 0.0298 123.84);
+  --chart-3: oklch(0.7833 0.0377 78.05);
+  --chart-4: oklch(0.46 0.022 60);
+  --chart-5: oklch(0.23 0.0158 53.73);
+  --sidebar: oklch(0.9473 0.0144 84.58);
+  --sidebar-foreground: oklch(0.23 0.0158 53.73);
+  --sidebar-primary: oklch(0.6326 0.0931 53.93);
+  --sidebar-primary-foreground: oklch(0.9473 0.0144 84.58);
+  --sidebar-accent: oklch(0.888 0.019 82);
+  --sidebar-accent-foreground: oklch(0.23 0.0158 53.73);
+  --sidebar-border: oklch(0.23 0.0158 53.73 / 13%);
+  --sidebar-ring: oklch(0.6326 0.0931 53.93);
 }
 
 @layer base {
@@ -124,15 +134,75 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
   }
 }
 
+/* Marca: texto de apoyo en mayúsculas muy espaciadas. */
 @utility eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.4em;
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   font-weight: 500;
+}
+
+/* Títulosdisplay: Cormorant Garamond con ajuste óptico de interletrado. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+}
+
+/* Filete fino separador. */
+@utility hairline {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* Aparición suave al entrar en pantalla; se desactiva con movimiento reducido. */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
