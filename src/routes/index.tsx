@@ -4,6 +4,7 @@ import cupping from "@/assets/cupping.jpg.asset.json";
 import v60 from "@/assets/v60.jpg.asset.json";
 import beans from "@/assets/beans.jpg.asset.json";
 import roaster from "@/assets/roaster.jpg.asset.json";
+import bagsAll from "@/assets/bags-all.jpg.asset.json";
 import bag250 from "@/assets/bag-250.jpg.asset.json";
 import bag500 from "@/assets/bag-500.jpg.asset.json";
 import dripBag from "@/assets/drip-bag.jpg.asset.json";
@@ -214,18 +215,12 @@ function Index() {
         </div>
       </section>
 
-      {/* Franja de granos */}
-      <div className="h-56 overflow-hidden md:h-72">
-        <img src={beans.url} alt="Granos de café tostado" className="h-full w-full object-cover" />
-      </div>
-
       {/* Quién soy */}
       <section id="quien-soy" className="bg-secondary text-secondary-foreground">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-28 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-4">
             <img src={v60.url} alt="Preparando café en V60" className="aspect-[3/4] w-full object-cover" />
             <img src={roaster.url} alt="Tostador de muestras" className="mt-12 aspect-[3/4] w-full object-cover" />
-            <img src={cupping.url} alt="Cata de café" className="col-span-2 aspect-[16/9] w-full object-cover" />
           </div>
           <div>
             <p className="eyebrow text-accent">02 — Quién soy</p>
@@ -255,6 +250,15 @@ function Index() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Galería */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <div className="grid gap-6 sm:grid-cols-3">
+          <img src={beans.url} alt="Granos de café tostado" className="aspect-[4/5] w-full object-cover" />
+          <img src={bagsAll.url} alt="Bolsas de café Neiro de 1 kg, 500 g y 250 g" className="aspect-[4/5] w-full object-cover sm:mt-10" />
+          <img src={cupping.url} alt="Cata de café" className="aspect-[4/5] w-full object-cover" />
         </div>
       </section>
 
