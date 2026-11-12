@@ -4,6 +4,8 @@ import cupping from "@/assets/cupping.jpg.asset.json";
 import v60 from "@/assets/v60.jpg.asset.json";
 import beans from "@/assets/beans.jpg.asset.json";
 import roaster from "@/assets/roaster.jpg.asset.json";
+import bagsAll from "@/assets/bags-all.jpg.asset.json";
+import dripBag from "@/assets/drip-bag.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -11,10 +13,14 @@ export const Route = createFileRoute("/")({
       { title: "Neiro Coffee Roasters — Café de especialidad en Tarija" },
       {
         name: "description",
-        content: "Café de especialidad tostado con cuidado. Productos, recetas y nuestra historia en Tarija, Bolivia.",
+        content:
+          "Café de especialidad tostado con cuidado. Bolsas de 250 g, 500 g y 1 kg, recetas y la historia de Santiago en Tarija, Bolivia.",
       },
       { property: "og:title", content: "Neiro Coffee Roasters" },
-      { property: "og:description", content: "Café de especialidad tostado en Tarija, Bolivia." },
+      {
+        property: "og:description",
+        content: "Café de especialidad tostado en Tarija, Bolivia. Tradición e innovación.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,9 +32,9 @@ const WHATSAPP = "59160257346";
 const waLink = (message: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 
 const products = [
-  { name: "Caranavi Natural", origin: "Caranavi, La Paz", notes: "Frutos rojos · panela · cacao", weight: "250 g", price: "Bs 85" },
-  { name: "Samaipata Lavado", origin: "Samaipata, Santa Cruz", notes: "Cítricos · miel · almendra", weight: "250 g", price: "Bs 80" },
-  { name: "Blend de la Casa", origin: "Bolivia", notes: "Chocolate · caramelo · nuez", weight: "500 g", price: "Bs 120" },
+  { name: "Bolsa de 250 g", price: "Bs 67" },
+  { name: "Bolsa de 500 g", price: "Bs 135" },
+  { name: "Bolsa de 1 kg", price: "Bs 270" },
 ];
 
 const recipes = [
@@ -122,31 +128,66 @@ function Index() {
             <h2 className="mt-4 text-4xl font-light md:text-5xl">Café a la venta</h2>
           </div>
           <p className="max-w-sm text-muted-foreground">
-            Lotes seleccionados y tostados en pequeñas cantidades para que lleguen frescos a tu taza.
+            Tostamos en pequeñas cantidades y empacamos al pedido. Cada bolsa lleva variedad, altitud y notas de cata.
           </p>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
-          {products.map((p, i) => (
-            <article key={p.name} className="group flex flex-col bg-card p-8 transition-colors hover:bg-espresso hover:text-espresso-foreground">
-              <span className="eyebrow text-primary group-hover:text-accent">0{i + 1}</span>
-              <h3 className="mt-8 text-2xl font-medium">{p.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground group-hover:text-espresso-foreground/70">{p.origin}</p>
-              <p className="mt-6 text-sm">{p.notes}</p>
-              <div className="mt-10 flex items-end justify-between border-t border-border pt-5 group-hover:border-espresso-foreground/20">
-                <span className="eyebrow">{p.weight}</span>
-                <span className="text-2xl font-light">{p.price}</span>
-              </div>
-              <a
-                href={waLink(`Hola Neiro, me interesa este café: ${p.name} (${p.weight})`)}
-                target="_blank"
-                rel="noreferrer"
-                className="eyebrow mt-6 flex items-center justify-center gap-2 border border-primary px-5 py-3 text-primary transition-colors hover:bg-primary hover:text-primary-foreground group-hover:border-accent group-hover:text-accent group-hover:hover:bg-accent group-hover:hover:text-accent-foreground"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                Me interesa este café
-              </a>
-            </article>
-          ))}
+
+        <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-[0.95fr_1.25fr]">
+          <div className="flex bg-paper p-8 md:p-10">
+            <img
+              src={bagsAll.url}
+              alt="Bolsas de café Neiro de 1 kg, 500 g y 250 g"
+              className="mx-auto my-auto h-full max-h-[560px] w-full object-contain"
+            />
+          </div>
+          <div className="bg-card p-8 md:p-12">
+            <p className="eyebrow text-primary">Presentaciones y precios</p>
+            <ul className="mt-4">
+              {products.map((p) => (
+                <li key={p.name} className="border-b border-border py-6 last:border-0">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <p className="text-xl font-medium whitespace-nowrap">{p.name}</p>
+                    <span className="text-2xl font-light">{p.price}</span>
+                  </div>
+                  <a
+                    href={waLink(`Hola Neiro, me interesa este café: ${p.name} — ${p.price}`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="eyebrow mt-4 flex items-center justify-center gap-2 border border-primary px-5 py-3 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Me interesa este café
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-xs text-muted-foreground">
+              Cada bolsa lleva variedad, altitud y notas de cata.
+            </p>
+          </div>
+        </div>
+
+        {/* Drip bags */}
+        <div className="mt-6 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-[0.9fr_1.6fr]">
+          <div className="flex min-h-[300px] overflow-hidden bg-paper p-4">
+            <img src={dripBag.url} alt="Filtro de goteo Neiro en sobre individual" className="h-full w-full scale-[1.45] object-cover" />
+          </div>
+          <article className="flex flex-col justify-center bg-card p-8">
+            <p className="eyebrow text-primary">Formato filtro</p>
+            <h3 className="mt-3 text-2xl font-medium">Drip bags de café molido</h3>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
+              Sobre individual con filtro de goteo listo para preparar: solo agua caliente. Escríbenos para precio y packs.
+            </p>
+            <a
+              href={waLink("Hola Neiro, me interesan los drip bags de café")}
+              target="_blank"
+              rel="noreferrer"
+              className="eyebrow mt-6 flex w-fit items-center justify-center gap-2 border border-primary px-5 py-3 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              Consultar por WhatsApp
+            </a>
+          </article>
         </div>
       </section>
 
@@ -159,14 +200,25 @@ function Index() {
           </div>
           <div>
             <p className="eyebrow text-accent">02 — Quién soy</p>
-            <h2 className="mt-4 text-4xl font-light md:text-5xl">Del grano a la taza</h2>
+            <h2 className="mt-4 text-4xl font-light md:text-5xl">Soy Santiago</h2>
             <p className="mt-8 leading-relaxed opacity-85">
-              Soy barista y tostador. Me formé en catación y tueste de café de especialidad, aprendiendo a leer cada
-              origen: su acidez, su dulzor y su cuerpo. Neiro nace de esa curiosidad — traer el mejor café boliviano,
-              tostarlo con precisión y compartirlo.
+              Tengo 15 años y vengo de una familia cafetera. Mi pasión por el café nace de una tradición familiar
+              transmitida por mi papá.
             </p>
+            <p className="mt-5 leading-relaxed opacity-85">
+              A los 14 años comencé a profundizar en el mundo del café de especialidad. Me he formado en barismo, tueste
+              y catación, con experiencias de aprendizaje en Alquimia, Amor Perfecto y Lohas Beans, donde tuve la
+              oportunidad de capacitarme en tueste junto a Juan José Aristizábal.
+            </p>
+            <p className="mt-5 leading-relaxed opacity-85">
+              Hoy, a través de NEIRO, busco unir tradición e innovación, con una visión clara: llevar el café boliviano
+              al mundo.
+            </p>
+            <blockquote className="mt-10 border-l-2 border-accent pl-5 text-xl font-light italic">
+              NEIRO — Tradition meets innovation.
+            </blockquote>
             <ul className="mt-10 space-y-4 border-t border-secondary-foreground/20 pt-8">
-              {["Catación y análisis sensorial", "Tueste de café de especialidad", "Métodos de filtrado y barismo"].map((t) => (
+              {["Barismo", "Tueste", "Catación"].map((t) => (
                 <li key={t} className="flex items-center gap-4">
                   <span className="h-px w-8 bg-accent" />
                   <span>{t}</span>
@@ -226,6 +278,7 @@ function Index() {
         <footer className="border-t border-espresso-foreground/10">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 md:flex-row">
             <Logo />
+            <p className="text-xs opacity-60">NEIRO — Tradition meets innovation.</p>
             <p className="text-xs opacity-60">© {new Date().getFullYear()} Neiro Coffee Roasters</p>
           </div>
         </footer>
