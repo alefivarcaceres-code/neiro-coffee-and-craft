@@ -52,27 +52,6 @@ const partners = [
   { name: "Casa Parra", img: logoCasaParra.url, tile: "bg-ink", fit: "object-contain p-6" },
 ];
 
-const recipes = [
-  {
-    name: "V60",
-    img: v60.url,
-    specs: ["15 g café", "250 ml agua a 93 °C", "Molienda media-fina", "2:30 min"],
-    steps: "Enjuaga el filtro, pre-infusiona con 40 ml por 30 s y vierte en espiral en tres tandas hasta completar.",
-  },
-  {
-    name: "Prensa francesa",
-    img: beans.url,
-    specs: ["30 g café", "500 ml agua a 94 °C", "Molienda gruesa", "4:00 min"],
-    steps: "Vierte toda el agua, revuelve suave, tapa sin presionar y baja el émbolo lentamente a los 4 minutos.",
-  },
-  {
-    name: "Cata en casa",
-    img: cupping.url,
-    specs: ["12 g café", "200 ml agua a 93 °C", "Molienda media", "4:00 min"],
-    steps: "Rompe la costra a los 4 minutos, retira la espuma y prueba con cuchara mientras se enfría.",
-  },
-];
-
 function Logo({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-col items-center leading-none ${className}`}>
@@ -114,7 +93,6 @@ function Index() {
   const nav = [
     ["Productos", "#productos"],
     ["Quién soy", "#quien-soy"],
-    ["Recetas", "#recetas"],
     ["Ubicación", "#ubicacion"],
   ];
   return (
@@ -148,8 +126,8 @@ function Index() {
             <a href="#productos" className="eyebrow bg-accent px-7 py-4 text-accent-foreground transition-colors hover:bg-espresso-foreground">
               Ver productos
             </a>
-            <a href="#recetas" className="eyebrow border border-espresso-foreground/40 px-7 py-4 transition-colors hover:border-accent hover:text-accent">
-              Recetas
+            <a href="#ubicacion" className="eyebrow border border-espresso-foreground/40 px-7 py-4 transition-colors hover:border-accent hover:text-accent">
+              Ubicación
             </a>
           </div>
         </div>
@@ -236,12 +214,18 @@ function Index() {
         </div>
       </section>
 
+      {/* Franja de granos */}
+      <div className="h-56 overflow-hidden md:h-72">
+        <img src={beans.url} alt="Granos de café tostado" className="h-full w-full object-cover" />
+      </div>
+
       {/* Quién soy */}
       <section id="quien-soy" className="bg-secondary text-secondary-foreground">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-28 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-4">
             <img src={v60.url} alt="Preparando café en V60" className="aspect-[3/4] w-full object-cover" />
             <img src={roaster.url} alt="Tostador de muestras" className="mt-12 aspect-[3/4] w-full object-cover" />
+            <img src={cupping.url} alt="Cata de café" className="col-span-2 aspect-[16/9] w-full object-cover" />
           </div>
           <div>
             <p className="eyebrow text-accent">02 — Quién soy</p>
@@ -274,33 +258,11 @@ function Index() {
         </div>
       </section>
 
-      {/* Recetas */}
-      <section id="recetas" className="mx-auto max-w-6xl px-6 py-28">
-        <p className="eyebrow text-primary">03 — Recetas</p>
-        <h2 className="mt-4 text-4xl font-light md:text-5xl">Prepáralo en casa</h2>
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
-          {recipes.map((r) => (
-            <article key={r.name}>
-              <div className="overflow-hidden">
-                <img src={r.img} alt={r.name} className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-              <h3 className="mt-6 text-2xl font-medium">{r.name}</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-muted-foreground">
-                {r.specs.map((s) => (
-                  <li key={s} className="border-l-2 border-accent pl-3">{s}</li>
-                ))}
-              </ul>
-              <p className="mt-5 text-sm leading-relaxed">{r.steps}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* Ubicación */}
       <section id="ubicacion" className="bg-espresso text-espresso-foreground">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-28 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="eyebrow text-accent">04 — Ubicación</p>
+            <p className="eyebrow text-accent">03 — Ubicación</p>
             <h2 className="mt-4 text-4xl font-light md:text-5xl">Visítanos</h2>
             <p className="mt-8 text-lg font-light">Calle Timoteo Raña</p>
             <p className="opacity-70">Tarija, Bolivia</p>
@@ -342,7 +304,7 @@ function Index() {
 
       {/* Empresas amigas */}
       <section id="empresas-amigas" className="mx-auto max-w-6xl px-6 py-28">
-        <p className="eyebrow text-primary">05 — Empresas amigas</p>
+        <p className="eyebrow text-primary">04 — Empresas amigas</p>
         <h2 className="mt-4 text-4xl font-light md:text-5xl">Los que nos acompañan</h2>
         <p className="mt-6 max-w-md text-muted-foreground">
           Marcas amigas que comparten la pasión por el trabajo bien hecho.
