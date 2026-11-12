@@ -73,6 +73,8 @@
   --color-espresso: var(--espresso);
   --color-espresso-foreground: var(--espresso-foreground);
   --color-paper: var(--paper);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -100,6 +102,8 @@
   --espresso: oklch(0.22 0.04 45);
   --espresso-foreground: oklch(0.925 0.014 75);
   --paper: oklch(0.99 0.003 80);
+  --sage: oklch(0.71 0.03 128);           /* fondo del logo KÁVIA (#a2ac93) */
+  --ink: oklch(0 0 0);                    /* fondo de logos El Criollito y Casa Parra */
   --chart-1: oklch(0.47 0.09 60);
   --chart-2: oklch(0.74 0.08 70);
   --chart-3: oklch(0.34 0.04 120);

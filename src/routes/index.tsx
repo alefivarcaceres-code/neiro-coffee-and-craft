@@ -4,8 +4,12 @@ import cupping from "@/assets/cupping.jpg.asset.json";
 import v60 from "@/assets/v60.jpg.asset.json";
 import beans from "@/assets/beans.jpg.asset.json";
 import roaster from "@/assets/roaster.jpg.asset.json";
-import bagsAll from "@/assets/bags-all.jpg.asset.json";
+import bag250 from "@/assets/bag-250.jpg.asset.json";
+import bag500 from "@/assets/bag-500.jpg.asset.json";
 import dripBag from "@/assets/drip-bag.jpg.asset.json";
+import logoKavia from "@/assets/logo-kavia.jpg.asset.json";
+import logoCriollito from "@/assets/logo-el-criollito.jpg.asset.json";
+import logoCasaParra from "@/assets/logo-casa-parra.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,6 +44,12 @@ const products = [
   { name: "Bolsa de 250 g", price: "Bs 67" },
   { name: "Bolsa de 500 g", price: "Bs 135" },
   { name: "Bolsa de 1 kg", price: "Bs 270" },
+];
+
+const partners = [
+  { name: "KÁVIA", img: logoKavia.url, tile: "bg-sage", fit: "object-cover" },
+  { name: "El Criollito", img: logoCriollito.url, tile: "bg-ink", fit: "object-cover" },
+  { name: "Casa Parra", img: logoCasaParra.url, tile: "bg-ink", fit: "object-contain p-6" },
 ];
 
 const recipes = [
@@ -159,12 +169,21 @@ function Index() {
         </div>
 
         <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-[0.95fr_1.25fr]">
-          <div className="flex bg-paper p-8 md:p-10">
-            <img
-              src={bagsAll.url}
-              alt="Bolsas de café Neiro de 1 kg, 500 g y 250 g"
-              className="mx-auto my-auto h-full max-h-[560px] w-full object-contain"
-            />
+          <div className="grid grid-cols-2 gap-px bg-border">
+            <div className="flex h-full min-h-56 overflow-hidden bg-paper p-3">
+              <img
+                src={bag250.url}
+                alt="Bolsa de café Neiro de 250 g"
+                className="h-full w-full scale-[1.3] object-cover"
+              />
+            </div>
+            <div className="flex h-full min-h-56 overflow-hidden bg-paper p-3">
+              <img
+                src={bag500.url}
+                alt="Bolsa de café Neiro de 500 g"
+                className="h-full w-full scale-[1.3] object-cover"
+              />
+            </div>
           </div>
           <div className="bg-card p-8 md:p-12">
             <p className="eyebrow text-primary">Presentaciones y precios</p>
@@ -195,7 +214,7 @@ function Index() {
 
         {/* Drip bags */}
         <div className="mt-6 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-[0.9fr_1.6fr]">
-          <div className="flex min-h-[300px] overflow-hidden bg-paper p-4">
+          <div className="flex min-h-[220px] overflow-hidden bg-paper p-4">
             <img src={dripBag.url} alt="Filtro de goteo Neiro en sobre individual" className="h-full w-full scale-[1.45] object-cover" />
           </div>
           <article className="flex flex-col justify-center bg-card p-8">
@@ -319,7 +338,26 @@ function Index() {
             src="https://www.openstreetmap.org/export/embed.html?bbox=-64.7433%2C-21.5207%2C-64.7333%2C-21.5147&layer=mapnik&marker=-21.517763%2C-64.738331"
           />
         </div>
-        <footer className="border-t border-espresso-foreground/10">
+      </section>
+
+      {/* Empresas amigas */}
+      <section id="empresas-amigas" className="mx-auto max-w-6xl px-6 py-28">
+        <p className="eyebrow text-primary">05 — Empresas amigas</p>
+        <h2 className="mt-4 text-4xl font-light md:text-5xl">Los que nos acompañan</h2>
+        <p className="mt-6 max-w-md text-muted-foreground">
+          Marcas amigas que comparten la pasión por el trabajo bien hecho.
+        </p>
+        <div className="mt-14 grid gap-6 sm:grid-cols-3">
+          {partners.map((p) => (
+            <div key={p.name} className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm ${p.tile}`}>
+              <img src={p.img} alt={`Logo de ${p.name}`} className={`h-full w-full ${p.fit}`} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="bg-espresso text-espresso-foreground">
+        <div className="border-t border-espresso-foreground/10">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-8 md:flex-row">
             <Logo />
             <div className="flex items-center gap-8">
@@ -340,8 +378,8 @@ function Index() {
             <p className="text-xs opacity-60">© {new Date().getFullYear()} Neiro Coffee Roasters</p>
           </div>
           <p className="pb-8 text-center text-xs opacity-50">NEIRO — Tradition meets innovation.</p>
-        </footer>
-      </section>
+        </div>
+      </footer>
 
       {/* Botón flotante de WhatsApp */}
       <a
