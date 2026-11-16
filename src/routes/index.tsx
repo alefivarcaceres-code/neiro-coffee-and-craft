@@ -16,7 +16,7 @@ const productSchema = {
   "@type": "Store",
   name: "Neiro Coffee Roasters",
   description:
-    "Café de especialidad tostado en pequeños lotes en Tarija, Bolivia. Un solo café en bolsas de 250 g, 500 g y 1 kg, más drip bags.",
+    "Café de especialidad tostado en pequeños lotes en Tarija, Bolivia. Cuatro variedades —Catuai lavado, Catuai honey, Pacamara lavado y Java lavado— en bolsas de 1 kg, más drip bags.",
   telephone: `+${WHATSAPP}`,
   address: {
     "@type": "PostalAddress",
@@ -34,7 +34,7 @@ const productSchema = {
       priceCurrency: "BOB",
       itemOffered: {
         "@type": "Product",
-        name: `NEIRO Coffee ${product.presentation}`,
+        name: `NEIRO Coffee ${product.name} ${product.presentation}`,
         description: product.description,
         brand: { "@type": "Brand", name: "NEIRO" },
         weight: {
@@ -56,13 +56,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Café boliviano tostado con propósito: un solo café de especialidad en bolsas de 250 g (Bs 67), 500 g (Bs 135) y 1 kg (Bs 270), más drip bags. Tostado en pequeños lotes en Tarija y pedido por WhatsApp.",
+          "Café boliviano tostado con propósito: cuatro variedades de especialidad en bolsas de 1 kg —Catuai lavado (Bs 240), Catuai honey, Pacamara lavado y Java lavado (Bs 270)— más drip bags. Tostado medio en pequeños lotes en Tarija y pedido por WhatsApp, en grano o molido.",
       },
       { property: "og:title", content: "Neiro Coffee Roasters — Café boliviano, tostado con propósito" },
       {
         property: "og:description",
         content:
-          "Café de especialidad tostado en pequeños lotes en Tarija. Pedí 250 g, 500 g o 1 kg por WhatsApp.",
+          "Café de especialidad tostado en pequeños lotes en Tarija. Pedí tu variedad en bolsa de 1 kg por WhatsApp, en grano o molido.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_BO" },

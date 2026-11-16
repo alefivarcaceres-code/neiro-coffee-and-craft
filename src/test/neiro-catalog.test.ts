@@ -12,34 +12,55 @@ import {
 // Reglas comerciales que el cliente fijó: si alguien cambia un precio o el número,
 // esta prueba tiene que fallar.
 describe("Catálogo NEIRO", () => {
-  it("muestra los tres formatos con el precio exacto que dio Santiago", () => {
-    const porPresentacion = Object.fromEntries(
-      products.map((product) => [product.presentation, product.price]),
+  it("muestra las cuatro variedades con el precio exacto que dio Santiago", () => {
+    const porVariedad = Object.fromEntries(
+      products.map((product) => [product.name, product.price]),
     );
 
-    expect(porPresentacion).toEqual({
-      "250 g": "Bs 67",
-      "500 g": "Bs 135",
-      "1 kg": "Bs 270",
+    expect(porVariedad).toEqual({
+      "Catuai lavado": "Bs 240",
+      "Catuai honey": "Bs 270",
+      "Pacamara lavado": "Bs 270",
+      "Java lavado": "Bs 270",
     });
+  });
+
+  it("vende cada variedad solo en bolsa de 1 kg", () => {
+    for (const product of products) {
+      expect(product.presentation).toBe("1 kg");
+      expect(product.weight).toBe("1 kg");
+    }
   });
 
   it("usa el número de WhatsApp comercial y el mensaje de pedido del brief", () => {
     expect(WHATSAPP).toBe("59164578586");
     expect(waLink("hola").startsWith("https://wa.me/59164578586?text=")).toBe(true);
-    expect(orderMessage("500 g")).toBe(
-      "Hola, quiero pedir NEIRO Coffee en presentación de 500 g. ¿Me pueden confirmar disponibilidad y opciones de entrega?",
+    expect(orderMessage("Catuai honey")).toBe(
+      "Hola, quiero pedir NEIRO Coffee Catuai honey. ¿Me pueden confirmar disponibilidad y opciones de entrega?",
+    );
+    expect(orderMessage()).toBe(
+      "Hola, quiero pedir NEIRO Coffee. ¿Me pueden confirmar disponibilidad y opciones de entrega?",
     );
   });
 
-  it("marca como por confirmar los datos del café que nadie validó", () => {
+  it("muestra los datos confirmados del café: tueste medio, 1800 msnm y molienda a elección", () => {
     for (const product of products) {
       const valores = Object.fromEntries(
         product.ficha.map((field) => [field.label, field.value]),
       );
-      for (const label of ["Variedad", "Altitud", "Perfil sensorial", "Tueste", "Molienda"]) {
-        expect(valores[label]).toBe(PENDING);
-      }
+      expect(valores["Origen"]).toBe("Bolivia");
+      expect(valores["Altitud"]).toBe("1800 msnm");
+      expect(valores["Tueste"]).toBe("Medio");
+      expect(valores["Molienda"]).toBe("A elección: grano o molido");
+    }
+  });
+
+  it("marca como por confirmar el perfil sensorial que nadie validó", () => {
+    for (const product of products) {
+      const valores = Object.fromEntries(
+        product.ficha.map((field) => [field.label, field.value]),
+      );
+      expect(valores["Perfil sensorial"]).toBe(PENDING);
     }
   });
 

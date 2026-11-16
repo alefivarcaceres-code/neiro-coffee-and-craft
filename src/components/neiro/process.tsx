@@ -30,9 +30,9 @@ const stages = [
   {
     n: "04",
     title: "Empaque al pedido",
-    text: "Se empaca al pedido en bolsas de 250 g, 500 g y 1 kg, listo para preparar en casa.",
+    text: "Se empaca al pedido en bolsas de 1 kg, en grano entero o molido a elección, listo para preparar en casa.",
     img: bagsAll.url,
-    alt: "Bolsas de café Neiro de 1 kg, 500 g y 250 g",
+    alt: "Bolsas de café Neiro de 1 kg",
   },
 ];
 

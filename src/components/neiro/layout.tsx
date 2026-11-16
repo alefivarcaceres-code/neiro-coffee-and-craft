@@ -82,7 +82,7 @@ export function SiteHeader() {
             Historia
           </Link>
           <a
-            href={waLink(orderMessage("250 g"))}
+            href={waLink(orderMessage())}
             target="_blank"
             rel="noreferrer"
             onClick={() =>
@@ -142,7 +142,7 @@ export function SiteHeader() {
             Historia
           </Link>
           <a
-            href={waLink(orderMessage("250 g"))}
+            href={waLink(orderMessage())}
             target="_blank"
             rel="noreferrer"
             onClick={() => {
@@ -290,7 +290,7 @@ export function SiteFooter() {
               ))}
               <li>
                 <a
-                  href={waLink(orderMessage("250 g"))}
+                  href={waLink(orderMessage())}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() =>
@@ -323,7 +323,7 @@ export function SiteFooter() {
 export function FloatingWhatsApp() {
   return (
     <a
-      href={waLink(orderMessage("250 g"))}
+      href={waLink(orderMessage())}
       target="_blank"
       rel="noreferrer"
       aria-label="Escribir por WhatsApp"

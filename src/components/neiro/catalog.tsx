@@ -7,10 +7,10 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
     <Reveal delay={index * 90} className="h-full">
       <article className="group flex h-full flex-col border border-border bg-card">
         <a
-          href={waLink(orderMessage(product.presentation))}
+          href={waLink(orderMessage(product.name))}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Pedir NEIRO Coffee de ${product.presentation} por WhatsApp`}
+          aria-label={`Pedir NEIRO Coffee ${product.name} por WhatsApp`}
           onClick={() =>
             window.__lovableEvents?.track?.("project.product_card_clicked", {
               presentation: product.id,
@@ -29,7 +29,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
         <div className="flex flex-1 flex-col p-6">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="display text-3xl text-foreground">{product.presentation}</h3>
+            <h3 className="display text-3xl text-foreground">{product.name}</h3>
             <p className="text-lg font-light text-copper-deep">{product.price}</p>
           </div>
 
@@ -56,7 +56,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
           <div className="mt-auto pt-7">
             <WhatsAppButton
-              message={orderMessage(product.presentation)}
+              message={orderMessage(product.name)}
               label="Pedir por WhatsApp"
               presentation={product.id}
               className="w-full"
@@ -74,8 +74,8 @@ export function Catalog() {
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <SectionHeading
           index="01 — El café"
-          title="Un solo café, tres formatos"
-          intro="Tostado en pequeñas cantidades y empacado al pedido. Elegí la presentación y pedila por WhatsApp."
+          title="Cuatro variedades, un solo formato"
+          intro="Tostado medio, de 1800 msnm y empacado al pedido en bolsas de 1 kg. Elegí la variedad y pedila por WhatsApp, en grano o molido."
         />
         <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
           Los datos de la ficha que todavía no están confirmados aparecen como «{PENDING}». Se
@@ -83,7 +83,7 @@ export function Catalog() {
         </p>
       </div>
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {products.map((product, i) => (
           <ProductCard key={product.id} product={product} index={i} />
         ))}

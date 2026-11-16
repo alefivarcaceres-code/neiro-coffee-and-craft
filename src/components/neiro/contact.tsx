@@ -17,7 +17,7 @@ export function Contact() {
 
             <div className="mt-10">
               <WhatsAppButton
-                message={orderMessage("250 g")}
+                message={orderMessage()}
                 label="Hacer mi pedido por WhatsApp"
                 presentation="contact_section"
                 variant="copper"
@@ -28,7 +28,7 @@ export function Contact() {
               <div>
                 <p className="eyebrow text-copper-light">WhatsApp</p>
                 <a
-                  href={waLink(orderMessage("250 g"))}
+                  href={waLink(orderMessage())}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() =>

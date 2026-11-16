@@ -4,7 +4,7 @@ import { Reveal } from "./reveal";
 
 /** Datos que sí están confirmados sobre el producto. */
 const facts = [
-  { label: "Un solo café", text: "Tres formatos del mismo café: 250 g, 500 g y 1 kg." },
+  { label: "Cuatro variedades", text: "Catuai lavado, Catuai honey, Pacamara lavado y Java lavado, en bolsas de 1 kg." },
   { label: "Pequeños lotes", text: "Tostado en cantidades pequeñas, no en producción masiva." },
   { label: "Al pedido", text: "Se empaca cuando pedís, no desde stock antiguo." },
 ];

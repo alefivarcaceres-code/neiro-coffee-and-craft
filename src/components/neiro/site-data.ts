@@ -18,8 +18,8 @@ export const waLink = (message: string) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 
 /** Mensaje de pedido que pide el brief: disponibilidad y opciones de entrega. */
-export const orderMessage = (presentation: string) =>
-  `Hola, quiero pedir NEIRO Coffee en presentación de ${presentation}. ¿Me pueden confirmar disponibilidad y opciones de entrega?`;
+export const orderMessage = (coffee?: string) =>
+  `Hola, quiero pedir NEIRO Coffee${coffee ? ` ${coffee}` : ""}. ¿Me pueden confirmar disponibilidad y opciones de entrega?`;
 
 export const MAPS = {
   apple:
@@ -49,6 +49,8 @@ export const PENDING = "Por confirmar";
 
 export type Product = {
   id: string;
+  /** Nombre de la variedad, tal como la pide el cliente. */
+  name: string;
   presentation: string;
   weight: string;
   price: string;
@@ -58,46 +60,71 @@ export type Product = {
   ficha: { label: string; value: string }[];
 };
 
-const ficha = (origin: string) => [
-  { label: "Origen", value: origin },
-  { label: "Variedad", value: PENDING },
-  { label: "Altitud", value: PENDING },
+/**
+ * Datos comunes confirmados por Santiago (nov 2026): tueste medio,
+ * 1800 msnm y molienda a elección (grano entero o molido).
+ * El perfil sensorial sigue sin validar: se muestra como "Por confirmar".
+ */
+const ficha = (variedad: string, proceso: string) => [
+  { label: "Origen", value: "Bolivia" },
+  { label: "Variedad", value: variedad },
+  { label: "Proceso", value: proceso },
+  { label: "Altitud", value: "1800 msnm" },
+  { label: "Tueste", value: "Medio" },
+  { label: "Molienda", value: "A elección: grano o molido" },
   { label: "Perfil sensorial", value: PENDING },
-  { label: "Tueste", value: PENDING },
-  { label: "Molienda", value: PENDING },
 ];
+
+const PRESENTATION = "1 kg";
 
 export const products: Product[] = [
   {
-    id: "250g",
-    presentation: "250 g",
-    weight: "250 g",
-    price: "Bs 67",
+    id: "catuai-lavado",
+    name: "Catuai lavado",
+    presentation: PRESENTATION,
+    weight: "1 kg",
+    price: "Bs 240",
     description:
-      "El formato para conocer el café. Tostado en pequeños lotes y empacado al pedido.",
+      "El más accesible de la casa: un Catuai de proceso lavado, limpio y dulce, tostado en pequeños lotes.",
     image: bag250.url,
-    alt: "Bolsa de café NEIRO de 250 g",
-    ficha: ficha("Bolivia"),
+    alt: "Bolsa de café NEIRO Catuai lavado de 1 kg",
+    ficha: ficha("Catuai", "Lavado"),
   },
   {
-    id: "500g",
-    presentation: "500 g",
-    weight: "500 g",
-    price: "Bs 135",
-    description: "El de la rutina diaria, para tener café de filtro siempre a mano.",
-    image: bag500.url,
-    alt: "Bolsa de café NEIRO de 500 g",
-    ficha: ficha("Bolivia"),
-  },
-  {
-    id: "1kg",
-    presentation: "1 kg",
+    id: "catuai-honey",
+    name: "Catuai honey",
+    presentation: PRESENTATION,
     weight: "1 kg",
     price: "Bs 270",
-    description: "Para los que toman seguido o comparten la taza con más gente.",
+    description:
+      "El mismo Catuai en proceso honey: más dulzor y cuerpo, para los que buscan una taza más redonda.",
+    image: bag500.url,
+    alt: "Bolsa de café NEIRO Catuai honey de 1 kg",
+    ficha: ficha("Catuai", "Honey"),
+  },
+  {
+    id: "pacamara-lavado",
+    name: "Pacamara lavado",
+    presentation: PRESENTATION,
+    weight: "1 kg",
+    price: "Bs 270",
+    description:
+      "Grano grande y taza expresiva. Un lavado de altura para métodos de filtro.",
     image: bagsAll.url,
-    alt: "Bolsas de café NEIRO de 1 kg, 500 g y 250 g",
-    ficha: ficha("Bolivia"),
+    alt: "Bolsa de café NEIRO Pacamara lavado de 1 kg",
+    ficha: ficha("Pacamara", "Lavado"),
+  },
+  {
+    id: "java-lavado",
+    name: "Java lavado",
+    presentation: PRESENTATION,
+    weight: "1 kg",
+    price: "Bs 270",
+    description:
+      "Una variedad poco común en Bolivia, lavada y tostada al punto medio para resaltar su carácter.",
+    image: beans.url,
+    alt: "Granos de café NEIRO Java lavado",
+    ficha: ficha("Java", "Lavado"),
   },
 ];
 

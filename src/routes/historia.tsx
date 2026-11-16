@@ -135,12 +135,12 @@ function Historia() {
               Probá el café de esta historia
             </h2>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Es un solo café, tostado en pequeños lotes y empacado al pedido, en bolsas de 250 g,
-              500 g y 1 kg.
+              Son cuatro variedades —Catuai lavado, Catuai honey, Pacamara lavado y Java lavado—
+              tostadas en pequeños lotes y empacadas al pedido en bolsas de 1 kg, en grano o molido.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <WhatsAppButton
-                message={orderMessage("250 g")}
+                message={orderMessage()}
                 label="Pedir por WhatsApp"
                 presentation="historia_page"
               />
