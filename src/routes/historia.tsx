@@ -136,7 +136,8 @@ function Historia() {
             </h2>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
               Son cuatro variedades —Catuai lavado, Catuai honey, Pacamara lavado y Java lavado—
-              tostadas en pequeños lotes y empacadas al pedido en bolsas de 1 kg, en grano o molido.
+              en bolsas de 1 kg, más el clásico en 250 g, 500 g y 1 kg, tostadas en pequeños lotes
+              y empacadas al pedido, en grano o molido.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <WhatsAppButton

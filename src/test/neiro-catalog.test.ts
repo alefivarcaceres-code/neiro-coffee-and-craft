@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   PENDING,
   WHATSAPP,
+  classicProducts,
   orderMessage,
   products,
   reviews,
@@ -22,6 +23,18 @@ describe("Catálogo NEIRO", () => {
       "Catuai honey": "Bs 270",
       "Pacamara lavado": "Bs 270",
       "Java lavado": "Bs 270",
+    });
+  });
+
+  it("conserva el clásico en los tres formatos con sus precios originales", () => {
+    const porFormato = Object.fromEntries(
+      classicProducts.map((product) => [product.presentation, product.price]),
+    );
+
+    expect(porFormato).toEqual({
+      "250 g": "Bs 67",
+      "500 g": "Bs 135",
+      "1 kg": "Bs 270",
     });
   });
 

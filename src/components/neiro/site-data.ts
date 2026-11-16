@@ -128,6 +128,56 @@ export const products: Product[] = [
   },
 ];
 
+/**
+ * El café clásico de la casa, en los tres formatos con los precios
+ * originales que confirmó Santiago. Su ficha sigue mayormente por confirmar.
+ */
+const fichaClasico = () => [
+  { label: "Origen", value: "Bolivia" },
+  { label: "Variedad", value: PENDING },
+  { label: "Altitud", value: PENDING },
+  { label: "Tueste", value: PENDING },
+  { label: "Molienda", value: "A elección: grano o molido" },
+  { label: "Perfil sensorial", value: PENDING },
+];
+
+export const classicProducts: Product[] = [
+  {
+    id: "clasico-250",
+    name: "El clásico",
+    presentation: "250 g",
+    weight: "250 g",
+    price: "Bs 67",
+    description:
+      "El formato para conocer el café. Tostado en pequeños lotes y empacado al pedido.",
+    image: bag250.url,
+    alt: "Bolsa de café NEIRO de 250 g",
+    ficha: fichaClasico(),
+  },
+  {
+    id: "clasico-500",
+    name: "El clásico",
+    presentation: "500 g",
+    weight: "500 g",
+    price: "Bs 135",
+    description: "El de la rutina diaria, para tener café de filtro siempre a mano.",
+    image: bag500.url,
+    alt: "Bolsa de café NEIRO de 500 g",
+    ficha: fichaClasico(),
+  },
+  {
+    id: "clasico-1kg",
+    name: "El clásico",
+    presentation: "1 kg",
+    weight: "1 kg",
+    price: "Bs 270",
+    description: "Para los que toman seguido o comparten la taza con más gente.",
+    image: bagsAll.url,
+    alt: "Bolsas de café NEIRO de 1 kg, 500 g y 250 g",
+    ficha: fichaClasico(),
+  },
+];
+
 export const photos = { beans, cupping, dripBag, pour, roaster, v60, bagsAll };
 
 export const partners = [
